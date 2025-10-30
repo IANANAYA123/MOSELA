@@ -65,14 +65,11 @@ function updateCartBadge(){
 	if(cartTotalTextEl){ cartTotalTextEl.textContent = `🛒 Total de unidades: ${total}`; }
 }
 
-function resetCart(){
-	cartItems = [];
-	saveCart(cartItems);
-	updateCartBadge();
-	buildCartList();
+// Soporta despliegue en /docs (GitHub Pages) si se define window.ASSET_BASE
+function resolveImagePath(name){
+	const base = typeof window !== 'undefined' && window.ASSET_BASE ? String(window.ASSET_BASE) : '';
+	return base ? `${base}/${name}` : `${name}`;
 }
-
-function resolveImagePath(name){ return `${name}`; }
 
 function renderCatalog(){
 	productsEl.innerHTML = catalogItems.map(item => {
@@ -110,7 +107,6 @@ function renderCatalog(){
 
 function clampInt(v){ const n = parseInt(String(v),10); return Number.isFinite(n) && n >= 0 ? n : 0; }
 
-// Exponer addToCart para botones inline opcionales
 window.addToCart = function(id){
 	for(const item of catalogItems){
 		const op = (item.opciones||[]).find(o => o.id === id);
@@ -121,7 +117,6 @@ window.addToCart = function(id){
 	}
 }
 
-// Delegación de eventos
 productsEl.addEventListener('click', (e) => {
 	const target = e.target;
 	const optionGroup = target.closest('.option-group');
@@ -149,7 +144,6 @@ productsEl.addEventListener('input', (e) => {
 	target.value = String(clampInt(target.value));
 });
 
-// Modal
 function openCart(){ buildCartList(); cartModal.setAttribute('aria-hidden','false'); }
 function closeCart(){ cartModal.setAttribute('aria-hidden','true'); }
 
@@ -178,7 +172,7 @@ viewCartBtn.addEventListener('click', openCart);
 closeCartBtn.addEventListener('click', closeCart);
 cartModal.addEventListener('click', (e) => { if(e.target && e.target.hasAttribute('data-close')) closeCart(); });
 
-resetCartBtn?.addEventListener('click', resetCart);
+resetCartBtn?.addEventListener('click', () => { cartItems = []; saveCart(cartItems); updateCartBadge(); buildCartList(); });
 
 document.getElementById('sendOrderBtn')?.addEventListener('click', () => { closeCart(); });
 
@@ -198,7 +192,6 @@ closeReceiptBtn?.addEventListener('click', () => {
 	receiptView.setAttribute('aria-hidden','true');
 });
 
-// Entry form
 entryForm.addEventListener('submit', (e) => {
 	e.preventDefault();
 	const visitorName = document.getElementById('visitorName').value.trim();
@@ -210,7 +203,6 @@ entryForm.addEventListener('submit', (e) => {
 function showCatalog(){ entryView.classList.add('hidden'); catalogView.classList.remove('hidden'); window.scrollTo(0,0); }
 function maybeShowCatalog(){ const stored = sessionStorage.getItem(VISITOR_KEY); if(stored){ showCatalog(); } }
 
-// Init
 renderCatalog();
 updateCartBadge();
 maybeShowCatalog();
