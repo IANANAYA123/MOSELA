@@ -2,32 +2,36 @@
 const VISITOR_KEY = 'mosela.visitor.v1';
 const CART_KEY = 'mosela.cart.items.v1';
 
-// Inventario basado en imágenes provistas
+// Inventario basado en imágenes provistas (nombres amigables para mostrar)
 const catalogItems = [
-	// Con dos precios/variantes
-	{ imagen: 'SABAJON.png', nombre: 'SABAJÓN Gran Brindis', opciones: [
+	{ imagen: 'sabajon-.png', nombre: 'Sabajón Gran Brindis', opciones: [
 		{ id:'sabajon-375ml', etiqueta:'375 ml', precio:'$17.600' },
 		{ id:'sabajon-750ml', etiqueta:'750 ml', precio:'$32.500' },
 	] },
-	{ imagen: 'BRANDY.png', nombre: 'BRANDY Gran Brindis', opciones: [
+	{ imagen: 'brandy-.png', nombre: 'Brandy Gran Brindis', opciones: [
 		{ id:'brandy-375ml', etiqueta:'375 ml', precio:'$25.050' },
 		{ id:'brandy-750ml', etiqueta:'750 ml', precio:'$46.250' },
 	] },
-	{ imagen: 'VINO ESPUMOSO ROSADO.png', nombre: 'VINO ESPUMOSO ROSADO Gran Brindis', opciones: [
+	{ imagen: 'vinotintoespumosorosado.png', nombre: 'Vino Espumoso Rosado', opciones: [
 		{ id:'espumoso-rosado-750ml', etiqueta:'750 ml', precio:'$19.450' },
 		{ id:'espumoso-rosado-2600ml', etiqueta:'2600 ml', precio:'$88.500' },
 	] },
-	{ imagen: 'VINO ESPUMOSO BLANCO.png', nombre: 'VINO ESPUMOSO BLANCO Gran Brindis', opciones: [
+	{ imagen: 'vinotintoespumosoblanco.png', nombre: 'Vino Espumoso Blanco', opciones: [
 		{ id:'espumoso-blanco-750ml', etiqueta:'750 ml', precio:'$19.450' },
 		{ id:'espumoso-blanco-2600ml', etiqueta:'2600 ml', precio:'$88.500' },
 	] },
+	{ imagen: 'vinotintotonelito-.png', nombre: 'Vino Tinto Tonelito', opciones: [ { id:'vino-tinto-tonelito-1000ml', etiqueta:'1000 ml', precio:'' } ] },
 
-	// Con una sola variante (placeholder; puedes ajustar si hay más tamaños)
-	{ imagen: 'VINO TINTO SECO.png', nombre: 'VINO TINTO SECO', opciones: [ { id:'vino-tinto-seco-750ml', etiqueta:'750 ml', precio:'' } ] },
-	{ imagen: 'VINO BLANCO SECO.png', nombre: 'VINO BLANCO SECO', opciones: [ { id:'vino-blanco-seco-750ml', etiqueta:'750 ml', precio:'' } ] },
-	{ imagen: 'LICOR DE VODKA.png', nombre: 'LICOR DE VODKA', opciones: [ { id:'licor-vodka-750ml', etiqueta:'750 ml', precio:'' } ] },
-	{ imagen: 'VINO TINTO TONELITO.png', nombre: 'VINO TINTO TONELITO', opciones: [ { id:'vino-tinto-tonelito-1000ml', etiqueta:'1000 ml', precio:'' } ] },
-	{ imagen: 'VINO BLANCO.png', nombre: 'VINO BLANCO', opciones: [ { id:'vino-blanco-750ml', etiqueta:'750 ml', precio:'' } ] },
+	// Resto de imágenes (una sola variante por defecto)
+	{ imagen: 'vinotintoseco-.png', nombre: 'Vino Tinto Seco', opciones: [ { id:'vino-tinto-seco-750ml', etiqueta:'750 ml', precio:'' } ] },
+	{ imagen: 'vinoblancoseco-.png', nombre: 'Vino Blanco Seco', opciones: [ { id:'vino-blanco-seco-750ml', etiqueta:'750 ml', precio:'' } ] },
+	{ imagen: 'licordevodka-.png', nombre: 'Licor de Vodka', opciones: [ { id:'licor-vodka-750ml', etiqueta:'750 ml', precio:'' } ] },
+	{ imagen: 'vinoblanco-.png', nombre: 'Vino Blanco', opciones: [ { id:'vino-blanco-750ml', etiqueta:'750 ml', precio:'' } ] },
+	{ imagen: 'vinoburbujeantemanzana-.png', nombre: 'Vino Burbujeante Manzana', opciones: [ { id:'vino-burbujeante-manzana-750ml', etiqueta:'750 ml', precio:'' } ] },
+	{ imagen: 'vinocerezaa.png', nombre: 'Vino de Cereza', opciones: [ { id:'vino-cereza-750ml', etiqueta:'750 ml', precio:'' } ] },
+	{ imagen: 'whisky-.png', nombre: 'Whisky', opciones: [ { id:'whisky-750ml', etiqueta:'750 ml', precio:'' } ] },
+	{ imagen: 'whiskibalon.png', nombre: 'Whisky Balón', opciones: [ { id:'whiskibalon-750ml', etiqueta:'750 ml', precio:'' } ] },
+	{ imagen: 'cremadewhisky-.png', nombre: 'Crema de Whisky', opciones: [ { id:'crema-whisky-750ml', etiqueta:'750 ml', precio:'' } ] },
 ];
 
 // Almacenamiento
